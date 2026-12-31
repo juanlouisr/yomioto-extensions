@@ -101,3 +101,8 @@ Commit the sources together with `dist/`.
 
 To try `dist/` on a phone in the same house: `python3 -m http.server 8137 -d dist`, and add `192.168.x.x:8137` as a
 repository in the app.
+
+## Licence
+
+The code is under the [Apache License 2.0](LICENSE). The licence does not cover the novels. Each connector says in
+`rights` why its texts may be read, and the saved answers in `pages/` keep the terms of the site they came from.
