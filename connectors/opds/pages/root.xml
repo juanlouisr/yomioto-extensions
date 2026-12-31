@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Filler library</title>
+  <link rel="search" href="/opds/osd" type="application/opensearchdescription+xml"/>
+  <entry>
+    <title>By title</title>
+    <link href="/opds/titles" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
+  <entry>
+    <title>By author</title>
+    <link href="/opds/authors" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
+</feed>

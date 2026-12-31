@@ -1,0 +1,16 @@
+{
+  "answers": {
+    "https://press.example.org/wp-json/wp/v2/posts?categories=7&orderby=date&order=asc&per_page=100&_fields=id%2Ctitle%2Ccontent.protected": "pages/posts-1.json",
+    "https://press.example.org/wp-json/wp/v2/posts?categories=7&orderby=date&order=asc&per_page=100&offset=100&_fields=id%2Ctitle%2Ccontent.protected": "pages/posts-2.json",
+    "https://press.example.org/wp-json/wp/v2/posts/1000?_fields=id,title,content": "pages/post.json",
+    "https://press.example.org/wp-json/wp/v2/posts/2001?_fields=id,title,content": "pages/locked.json"
+  },
+  "calls": [
+    { "call": ["list", "novels"], "expect": { "at_least": 1, "first": "The Filler", "next": false } },
+    { "call": ["novel", "filler"], "expect": { "title": "The Filler", "at_least": 100, "first": "Part 1 — It’s filler", "last": "Part 100", "next": true } },
+    { "call": ["novel", "filler", 100], "expect": { "at_least": 2, "first": "Part 101", "last": "Part 102, for members", "next": false } },
+    { "call": ["chapter", "1000"], "expect": { "at_least": 2, "first": "The first line", "last": "The second line" } },
+    { "call": ["chapter", "2001"], "expect": { "error": "Locked" } },
+    { "call": ["novel", "unknown"], "expect": { "error": "Gone" } }
+  ]
+}

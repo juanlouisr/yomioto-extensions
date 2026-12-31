@@ -1,0 +1,19 @@
+{
+  "answers": {
+    "https://wiki.example.org/w/rest.php/v1/page/A_Long_Work/html": "pages/long.html",
+    "https://wiki.example.org/w/rest.php/v1/page/A_Short_Work/html": "pages/short.html",
+    "https://wiki.example.org/w/rest.php/v1/page/A_Long_Work%2FChapter_1/html": "pages/chapter.html",
+    "https://wiki.example.org/w/rest.php/v1/page/Nothing/html": 404,
+    "https://wiki.example.org/w/api.php?action=query&list=search&srsearch=work&srlimit=20&format=json&formatversion=2": "pages/search.json",
+    "https://wiki.example.org/w/api.php?action=query&list=search&srsearch=work&srlimit=20&sroffset=20&format=json&formatversion=2": "pages/search-2.json"
+  },
+  "calls": [
+    { "call": ["list", "classics"], "expect": { "at_least": 2, "first": "A Long Work", "last": "A Short Work", "next": false } },
+    { "call": ["search", "work"], "expect": { "at_least": 2, "first": "A Long Work", "last": "A Short Work", "next": true } },
+    { "call": ["search", "work", 20], "expect": { "first": "Another Work", "next": false } },
+    { "call": ["novel", "A Long Work"], "expect": { "title": "A Long Work", "at_least": 4, "first": "Chapter in a volume", "last": "Why?", "next": false } },
+    { "call": ["novel", "A Short Work"], "expect": { "at_least": 1, "first": "A Short Work", "last": "A Short Work" } },
+    { "call": ["chapter", "A Long Work/Chapter 1"], "expect": { "at_least": 2, "first": "This is the first paragraph", "last": "This is the last paragraph" } },
+    { "call": ["novel", "Nothing"], "expect": { "error": "Gone" } }
+  ]
+}

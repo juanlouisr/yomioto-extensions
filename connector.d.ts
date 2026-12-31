@@ -1,0 +1,49 @@
+// What a connector's script gets and gives. For editors; the app and `connect` do the real checking. See README.md.
+
+type Next = string | number;          // yours: how to get the next part. JSON text of at most 1,000 bytes. Left out = there is no more
+interface Found   { key: string; title: string; author?: string }
+interface Chapter { key: string; title: string; locked?: boolean; text?: Node | string }
+interface Results { novels: Found[]; next?: Next }
+interface Novel {
+  title?: string;                     // must, unless `file` is given (then the found title is used)
+  authors?: string[]; language?: string; about?: string;
+  cover?: string;                     // address of a picture
+  link?: string;                      // address of the novel's page, for "Open on the site"
+  finished?: boolean;
+  chapters?: Chapter[]; next?: Next;  // in READING ORDER, first chapter first, also from one part to the next
+  file?: string;                      // or: address of an EPUB. Then `chapters` is ignored
+}
+
+// The functions of a connector: top-level `function` declarations, not async.
+//   list(id: string, next?: Next): Results        needed when `lists` is not empty
+//   search(words: string, next?: Next): Results   needed when `search` is true
+//   novel(key: string, next?: Next): Novel        always needed
+//   chapter(key: string): Node | string           needed unless every chapter has `text`, or the novel is a `file`
+
+interface More { headers?: { [name: string]: string }; form?: { [name: string]: string | number }; json?: unknown; charset?: string }
+
+declare const site: {
+  readonly home: string;                        // the manifest's `site`, or the address the reader typed; no slash at the end
+  get(url: string, more?: More): string;        // GET; POST when `form` or `json` is there
+  json(url: string, more?: More): any;
+  page(url: string, more?: More): Node;         // HTML, or XML such as Atom, RSS, OPDS. Never becomes a JavaScript string
+  parse(html: string): Node;
+  query(fields: { [name: string]: string | number | boolean | null | undefined }): string; // "a=1&b=%20"; null, undefined and "" are left out
+};
+
+interface Node {
+  all(css: string): Node[];                     // below this node, in the order of the page
+  one(css: string): Node | null;                // the first of them
+  drop(css: string): Node;                      // takes them away; gives this node back
+  readonly text: string;                        // spaces tidied
+  readonly raw: string;                         // as it stands, <br> as "\n"
+  readonly html: string;                        // with its own tag
+  attr(name: string): string | null;
+  link(name?: string): string | null;           // attribute (default "href") as a whole address
+}
+
+declare class Gone extends Error {}             // throw: the site no longer has it
+declare class Locked extends Error {}           // throw: only for members, or paid
+
+/** Only in a connector with a `base`: what its manifest's `options` say. */
+declare const options: any;

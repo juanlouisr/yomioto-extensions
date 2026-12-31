@@ -1,0 +1,174 @@
+{
+  "format": 1,
+  "name": "yomioto connectors",
+  "connectors": [
+    {
+      "file": "aozora.js",
+      "size": 38542,
+      "sha256": "51f67f600f52ca51a884dc53ceac5587c9ec7cacda54c90fb6079d5733418dec",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "aozora",
+        "name": "青空文庫",
+        "about": "Japanese classics from Aozora Bunko, the free library.",
+        "version": 1,
+        "languages": [
+          "ja"
+        ],
+        "site": "https://www.aozora.gr.jp",
+        "hosts": [],
+        "every": 2000,
+        "lists": [
+          {
+            "id": "classics",
+            "name": "Classics"
+          }
+        ],
+        "search": false,
+        "server": false,
+        "rights": "Works whose copyright has run out in Japan, from Aozora Bunko. Not every text is free in every country."
+      }
+    },
+    {
+      "file": "opds.js",
+      "size": 2222,
+      "sha256": "33be857af9148bee008b7236f49b9cd13dac133c70ca92256b3e211720daf64e",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "opds",
+        "name": "My library",
+        "about": "The books on your own OPDS server, such as Calibre or Kavita.",
+        "version": 1,
+        "languages": [
+          "en"
+        ],
+        "site": "",
+        "hosts": [],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "books",
+            "name": "Books"
+          }
+        ],
+        "search": true,
+        "server": true,
+        "rights": "Your own books, from your own server."
+      }
+    },
+    {
+      "file": "standard-ebooks.js",
+      "size": 1361,
+      "sha256": "4bfa91bcb45f26a0c2a615e8e7498dec6098e084514c68845b40c432cf2a5c5b",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "standard-ebooks",
+        "name": "Standard Ebooks",
+        "about": "The newest free ebooks from Standard Ebooks, carefully made from public-domain texts.",
+        "version": 1,
+        "languages": [
+          "en"
+        ],
+        "site": "https://standardebooks.org",
+        "hosts": [],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "new",
+            "name": "New"
+          }
+        ],
+        "search": false,
+        "server": false,
+        "rights": "Public domain in the United States, from Standard Ebooks. Not every book is free in every country."
+      }
+    },
+    {
+      "file": "wikisource-en.js",
+      "size": 3299,
+      "sha256": "13551b311dce5a924912a6dd3388fa6bc9b0e78c0e223615a2ec388c0521a4a4",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "wikisource-en",
+        "name": "Wikisource",
+        "about": "Classics in English from Wikisource, the free library.",
+        "version": 1,
+        "languages": [
+          "en"
+        ],
+        "site": "https://en.wikisource.org",
+        "hosts": [],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "classics",
+            "name": "Classics"
+          }
+        ],
+        "search": true,
+        "server": false,
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+      }
+    },
+    {
+      "file": "wikisource-ja.js",
+      "size": 3320,
+      "sha256": "1ee74c95d8e00fc91f59ade965a798c1f85331f1c610f0231153af193e92ffdc",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "wikisource-ja",
+        "name": "ウィキソース",
+        "about": "Classics in Japanese from Wikisource, the free library.",
+        "version": 1,
+        "languages": [
+          "ja"
+        ],
+        "site": "https://ja.wikisource.org",
+        "hosts": [],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "classics",
+            "name": "Classics"
+          }
+        ],
+        "search": true,
+        "server": false,
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+      }
+    },
+    {
+      "file": "wikisource-zh.js",
+      "size": 3243,
+      "sha256": "01bdda011db7a25b3e4fbd0f2aadcca22527ef0b2f6a4bd7ba9600e6f0231f4c",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "wikisource-zh",
+        "name": "維基文庫",
+        "about": "Classics in Chinese from Wikisource, the free library.",
+        "version": 1,
+        "languages": [
+          "zh-Hant"
+        ],
+        "site": "https://zh.wikisource.org",
+        "hosts": [],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "classics",
+            "name": "Classics"
+          }
+        ],
+        "search": true,
+        "server": false,
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+      }
+    }
+  ]
+}

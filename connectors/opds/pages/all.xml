@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>All</title>
+  <link rel="next" href="/opds/titles/all?offset=2" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <entry>
+    <title>A Filler Book</title>
+    <author><name>Ann Writer</name></author>
+    <author><name>Bo Writer</name></author>
+    <link rel="http://opds-spec.org/image" href="/cover/1" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition" href="/get/pdf/1" type="application/pdf"/>
+    <link rel="http://opds-spec.org/acquisition" href="/get/epub/1" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <title>Only for sale</title>
+    <link rel="http://opds-spec.org/acquisition/buy" href="/buy/2" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <title>Another Filler Book</title>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="/get/epub/3" type="application/epub+zip"/>
+  </entry>
+</feed>

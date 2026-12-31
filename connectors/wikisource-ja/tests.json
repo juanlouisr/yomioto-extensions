@@ -1,0 +1,13 @@
+{
+  "answers": {
+    "https://ja.wikisource.org/w/rest.php/v1/page/%E5%8D%8A%E4%B8%83%E6%8D%95%E7%89%A9%E5%B8%B3_%E7%AC%AC%E4%B8%80%E5%B7%BB%2F%E3%81%8A%E6%96%87%E3%81%AE%E9%AD%82/html": "pages/html-6873ad34.html",
+    "https://ja.wikisource.org/w/rest.php/v1/page/%E5%8D%8A%E4%B8%83%E6%8D%95%E7%89%A9%E5%B8%B3_%E7%AC%AC%E4%B8%80%E5%B7%BB/html": "pages/html-7771759e.html",
+    "https://ja.wikisource.org/w/rest.php/v1/page/nothing/html": 404
+  },
+  "calls": [
+    {"call": ["list", "classics"], "expect": {"at_least": 4, "first": "半七捕物帳 第一巻", "last": "中国怪奇小説集", "next": false}},
+    {"call": ["novel", "半七捕物帳 第一巻"], "expect": {"title": "半七捕物帳 第一巻", "at_least": 10, "first": "お文の魂", "last": "化け銀杏", "next": false}},
+    {"call": ["chapter", "半七捕物帳 第一巻/お文の魂"], "expect": {"at_least": 163, "first": "お文の魂", "last": "その茶話"}},
+    {"call": ["novel", "nothing"], "expect": {"error": "Gone"}}
+  ]
+}

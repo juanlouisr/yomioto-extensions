@@ -1,0 +1,13 @@
+{
+  "answers": {
+    "https://en.wikisource.org/w/rest.php/v1/page/Frankenstein%2C_or_the_Modern_Prometheus_(Revised_Edition%2C_1831)%2FLetter_1/html": "pages/html-1c2debea.html",
+    "https://en.wikisource.org/w/rest.php/v1/page/Frankenstein%2C_or_the_Modern_Prometheus_(Revised_Edition%2C_1831)/html": "pages/html-a147ede2.html",
+    "https://en.wikisource.org/w/rest.php/v1/page/nothing/html": 404
+  },
+  "calls": [
+    {"call": ["list", "classics"], "expect": {"at_least": 4, "first": "Pride and Prejudice", "last": "Treasure Island", "next": false}},
+    {"call": ["novel", "Frankenstein, or the Modern Prometheus (Revised Edition, 1831)"], "expect": {"title": "Frankenstein, or the Modern Prometheus (Revised Edition, 1831)", "at_least": 31, "first": "Introduction", "last": "Walton", "next": false}},
+    {"call": ["chapter", "Frankenstein, or the Modern Prometheus (Revised Edition, 1831)/Letter 1"], "expect": {"at_least": 13, "first": "LETTER I", "last": "Your affectionate brother"}},
+    {"call": ["novel", "nothing"], "expect": {"error": "Gone"}}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "answers": {
+    "https://www.aozora.gr.jp/cards/000148/card773.html": "pages/card773html-188fcb31.html",
+    "https://www.aozora.gr.jp/cards/000148/files/773_14560.html": "pages/77314560html-84477ac5.html",
+    "https://www.aozora.gr.jp/cards/000879/card127.html": "pages/card127html-35a3de61.html",
+    "https://www.aozora.gr.jp/cards/000879/files/127_15260.html": "pages/12715260html-8ae76028.html",
+    "https://www.aozora.gr.jp/cards/000000/card1.html": "pages/kept-filler.html",
+    "https://www.aozora.gr.jp/cards/000000/card2.html": "pages/filler-card2.html",
+    "https://www.aozora.gr.jp/cards/000000/files/2_2.html": "pages/filler-gaiji.html"
+  },
+  "calls": [
+    {"call": ["list", "classics"], "expect": {"at_least": 12, "first": "こころ", "last": "野菊の墓", "next": false}},
+    {"call": ["novel", "/cards/000148/card773.html"], "expect": {"title": "こころ", "at_least": 110, "first": "上 先生と私 一", "last": "下 先生と遺書 五十六", "next": false}},
+    {"call": ["novel", "/cards/000879/card127.html"], "expect": {"title": "羅生門", "at_least": 1, "first": "羅生門", "last": "羅生門"}},
+    {"call": ["novel", "/cards/000000/card2.html"], "expect": {"title": "Filler", "first": "A 扭 か゚ 丂ん", "at_least": 1}},
+    {"call": ["novel", "/cards/000000/card1.html"], "expect": {"error": "Locked"}}
+  ]
+}

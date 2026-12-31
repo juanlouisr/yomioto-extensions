@@ -1,0 +1,10 @@
+{
+  "answers": {
+    "https://standardebooks.org/feeds/atom/new-releases": "pages/new-releases-55d0e033.xml"
+  },
+  "calls": [
+    {"call": ["list", "new"], "expect": {"at_least": 15, "first": "Eudemian Ethics", "last": "The Duke of York’s Steps", "next": false}},
+    {"call": ["novel", "https://standardebooks.org/ebooks/aristotle/eudemian-ethics/j-solomon"], "expect": {"title": "Eudemian Ethics", "file": "https://standardebooks.org/ebooks/aristotle/eudemian-ethics/j-solomon/downloads/aristotle_eudemian-ethics_j-solomon.epub?source=feed"}},
+    {"call": ["novel", "https://standardebooks.org/ebooks/aristotle/eudemian-ethics/j-solomon-gone"], "expect": {"error": "Gone"}}
+  ]
+}
