@@ -1,12 +1,20 @@
 // What a connector's script gets and gives. For editors; the app and `connect` do the real checking. See README.md.
 
 type Next = string | number;          // yours: how to get the next part. JSON text of at most 1,000 bytes. Left out = there is no more
-interface Found   { key: string; title: string; author?: string }
+// Beyond key, title and author: only what stands in the same answer, never asked for separately. Nonsense in one costs only itself.
+interface Found   {
+  key: string; title: string; author?: string;
+  cover?: string;                     // address of a SMALL picture, on the site or a host in `hosts`
+  language?: string; genres?: string[]; chapters?: number; finished?: boolean;
+}
+// What the reader chose from the manifest's `filters`: a text, or a list for `many`. What was not chosen is absent,
+// and the whole of it when nothing was (and always in an app from before filters).
+type Want = { [filter: string]: string | string[] } | undefined;
 interface Chapter { key: string; title: string; locked?: boolean; text?: Node | string }
 interface Results { novels: Found[]; next?: Next }
 interface Novel {
   title?: string;                     // must, unless `file` is given (then the found title is used)
-  authors?: string[]; language?: string; about?: string;
+  authors?: string[]; language?: string; about?: string; genres?: string[];
   cover?: string;                     // address of a picture
   link?: string;                      // address of the novel's page, for "Open on the site"
   finished?: boolean;
@@ -15,8 +23,8 @@ interface Novel {
 }
 
 // The functions of a connector: top-level `function` declarations, not async.
-//   list(id: string, next?: Next): Results        needed when `lists` is not empty
-//   search(words: string, next?: Next): Results   needed when `search` is true
+//   list(id: string, next?: Next, want?: Want): Results       needed when `lists` is not empty
+//   search(words: string, next?: Next, want?: Want): Results  needed when `search` is true
 //   novel(key: string, next?: Next): Novel        always needed
 //   chapter(key: string): Node | string           needed unless every chapter has `text`, or the novel is a `file`
 

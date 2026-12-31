@@ -4,15 +4,15 @@
   "connectors": [
     {
       "file": "aozora.js",
-      "size": 38542,
-      "sha256": "51f67f600f52ca51a884dc53ceac5587c9ec7cacda54c90fb6079d5733418dec",
+      "size": 40343,
+      "sha256": "6c5f1ca5550a53b47235f468fff55f8127c17e9b849e0212658d0f2661aa7121",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "aozora",
         "name": "青空文庫",
         "about": "Japanese classics from Aozora Bunko, the free library.",
-        "version": 1,
+        "version": 2,
         "languages": [
           "ja"
         ],
@@ -23,24 +23,28 @@
           {
             "id": "classics",
             "name": "Classics"
+          },
+          {
+            "id": "popular",
+            "name": "Most read (2022)"
           }
         ],
-        "search": false,
+        "search": true,
         "server": false,
         "rights": "Works whose copyright has run out in Japan, from Aozora Bunko. Not every text is free in every country."
       }
     },
     {
       "file": "opds.js",
-      "size": 2222,
-      "sha256": "33be857af9148bee008b7236f49b9cd13dac133c70ca92256b3e211720daf64e",
+      "size": 2583,
+      "sha256": "1b7339803fbd79c726643c88805904fc16d8d97fae5b83711a57ecd3944d0797",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "opds",
         "name": "My library",
         "about": "The books on your own OPDS server, such as Calibre or Kavita.",
-        "version": 1,
+        "version": 2,
         "languages": [
           "en"
         ],
@@ -60,15 +64,15 @@
     },
     {
       "file": "standard-ebooks.js",
-      "size": 1361,
-      "sha256": "4bfa91bcb45f26a0c2a615e8e7498dec6098e084514c68845b40c432cf2a5c5b",
+      "size": 4427,
+      "sha256": "2b6fa749f43c18a3e0800aff0751777b32c04b13ace2dbaf10f4d42f928b7df1",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "standard-ebooks",
         "name": "Standard Ebooks",
-        "about": "The newest free ebooks from Standard Ebooks, carefully made from public-domain texts.",
-        "version": 1,
+        "about": "Free ebooks, carefully made from public-domain texts.",
+        "version": 2,
         "languages": [
           "en"
         ],
@@ -79,34 +83,444 @@
           {
             "id": "new",
             "name": "New"
+          },
+          {
+            "id": "popular",
+            "name": "Popular"
+          },
+          {
+            "id": "short",
+            "name": "Shortest"
           }
         ],
-        "search": false,
+        "search": true,
+        "filters": [
+          {
+            "id": "genre",
+            "name": "Genre",
+            "options": [
+              {
+                "id": "adventure",
+                "name": "Adventure"
+              },
+              {
+                "id": "autobiography",
+                "name": "Autobiography"
+              },
+              {
+                "id": "biography",
+                "name": "Biography"
+              },
+              {
+                "id": "childrens",
+                "name": "Children’s"
+              },
+              {
+                "id": "comedy",
+                "name": "Comedy"
+              },
+              {
+                "id": "drama",
+                "name": "Drama"
+              },
+              {
+                "id": "fantasy",
+                "name": "Fantasy"
+              },
+              {
+                "id": "fiction",
+                "name": "Fiction"
+              },
+              {
+                "id": "horror",
+                "name": "Horror"
+              },
+              {
+                "id": "memoir",
+                "name": "Memoir"
+              },
+              {
+                "id": "mystery",
+                "name": "Mystery"
+              },
+              {
+                "id": "nonfiction",
+                "name": "Nonfiction"
+              },
+              {
+                "id": "philosophy",
+                "name": "Philosophy"
+              },
+              {
+                "id": "poetry",
+                "name": "Poetry"
+              },
+              {
+                "id": "satire",
+                "name": "Satire"
+              },
+              {
+                "id": "science-fiction",
+                "name": "Science fiction"
+              },
+              {
+                "id": "shorts",
+                "name": "Shorts"
+              },
+              {
+                "id": "spirituality",
+                "name": "Spirituality"
+              },
+              {
+                "id": "travel",
+                "name": "Travel"
+              }
+            ],
+            "many": true,
+            "search": true
+          }
+        ],
         "server": false,
         "rights": "Public domain in the United States, from Standard Ebooks. Not every book is free in every country."
       }
     },
     {
+      "file": "textos-info.js",
+      "size": 2557,
+      "sha256": "04b857f9472ec5b318908e0a83c102cd92689545439cf6cb4a2a2341edb83d5a",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "textos-info",
+        "name": "textos.info",
+        "about": "Free books in Spanish from textos.info, an open digital library.",
+        "version": 1,
+        "languages": [
+          "es"
+        ],
+        "site": "https://www.textos.info",
+        "hosts": [],
+        "every": 5000,
+        "lists": [
+          {
+            "id": "popular",
+            "name": "Popular"
+          },
+          {
+            "id": "new",
+            "name": "New"
+          }
+        ],
+        "search": true,
+        "filters": [
+          {
+            "id": "genre",
+            "name": "Genre",
+            "options": [
+              {
+                "id": "all",
+                "name": "All"
+              },
+              {
+                "id": "novela",
+                "name": "Novela"
+              },
+              {
+                "id": "novela-corta",
+                "name": "Novela corta"
+              },
+              {
+                "id": "cuento",
+                "name": "Cuento"
+              },
+              {
+                "id": "teatro",
+                "name": "Teatro"
+              },
+              {
+                "id": "poesia",
+                "name": "Poesía"
+              }
+            ],
+            "lists": [
+              "popular"
+            ]
+          }
+        ],
+        "server": false,
+        "rights": "Public domain, free licences or with the author's permission, as textos.info says of all it holds."
+      }
+    },
+    {
+      "file": "wikisource-de.js",
+      "size": 5515,
+      "sha256": "e5d3e411891e8900db919bd6b72d853b551d486af784d4224206b29e354900da",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "wikisource-de",
+        "name": "Wikisource",
+        "about": "Novels and stories in German from Wikisource, the free library.",
+        "version": 2,
+        "languages": [
+          "de"
+        ],
+        "site": "https://de.wikisource.org",
+        "hosts": [
+          "thumb.wikimedia.org",
+          "upload.wikimedia.org"
+        ],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "novels",
+            "name": "Romane"
+          },
+          {
+            "id": "novellas",
+            "name": "Novellen"
+          },
+          {
+            "id": "stories",
+            "name": "Erzählungen"
+          },
+          {
+            "id": "tales",
+            "name": "Märchen"
+          }
+        ],
+        "search": true,
+        "server": false,
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+      }
+    },
+    {
       "file": "wikisource-en.js",
-      "size": 3299,
-      "sha256": "13551b311dce5a924912a6dd3388fa6bc9b0e78c0e223615a2ec388c0521a4a4",
+      "size": 6590,
+      "sha256": "fb4e4f3ea64c7b8a43f0220016c31ff516b73278755a4239a4213a9bf7e78aa8",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-en",
         "name": "Wikisource",
-        "about": "Classics in English from Wikisource, the free library.",
-        "version": 1,
+        "about": "Novels and classics in English from Wikisource, the free library.",
+        "version": 3,
         "languages": [
           "en"
         ],
         "site": "https://en.wikisource.org",
-        "hosts": [],
+        "hosts": [
+          "thumb.wikimedia.org",
+          "upload.wikimedia.org"
+        ],
         "every": 1000,
         "lists": [
           {
             "id": "classics",
             "name": "Classics"
+          },
+          {
+            "id": "novels",
+            "name": "Novels"
+          }
+        ],
+        "search": true,
+        "filters": [
+          {
+            "id": "genre",
+            "name": "Genre",
+            "options": [
+              {
+                "id": "all",
+                "name": "All"
+              },
+              {
+                "id": "adventure",
+                "name": "Adventure"
+              },
+              {
+                "id": "science-fiction",
+                "name": "Science fiction"
+              },
+              {
+                "id": "mystery",
+                "name": "Mystery"
+              },
+              {
+                "id": "romance",
+                "name": "Romance"
+              },
+              {
+                "id": "detective",
+                "name": "Detective"
+              },
+              {
+                "id": "horror",
+                "name": "Horror"
+              },
+              {
+                "id": "children",
+                "name": "Children’s"
+              },
+              {
+                "id": "gothic",
+                "name": "Gothic"
+              }
+            ],
+            "lists": [
+              "novels"
+            ]
+          }
+        ],
+        "server": false,
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+      }
+    },
+    {
+      "file": "wikisource-es.js",
+      "size": 5332,
+      "sha256": "36c913b5a93faecf519e6457365704e92f1b2fe7a7dcaec896a3f53b6c3f8220",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "wikisource-es",
+        "name": "Wikisource",
+        "about": "Novels and stories in Spanish from Wikisource, the free library.",
+        "version": 2,
+        "languages": [
+          "es"
+        ],
+        "site": "https://es.wikisource.org",
+        "hosts": [
+          "thumb.wikimedia.org",
+          "upload.wikimedia.org"
+        ],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "novels",
+            "name": "Novelas"
+          },
+          {
+            "id": "stories",
+            "name": "Cuentos"
+          }
+        ],
+        "search": true,
+        "server": false,
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+      }
+    },
+    {
+      "file": "wikisource-fr.js",
+      "size": 6422,
+      "sha256": "6d705c76c3c9ebd5b0cf6e67fc2c3cb85b6d68eb521a75cddeb76ff6e62ce33b",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "wikisource-fr",
+        "name": "Wikisource",
+        "about": "Novels and stories in French from Wikisource, the free library.",
+        "version": 2,
+        "languages": [
+          "fr"
+        ],
+        "site": "https://fr.wikisource.org",
+        "hosts": [
+          "thumb.wikimedia.org",
+          "upload.wikimedia.org"
+        ],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "novels",
+            "name": "Romans"
+          },
+          {
+            "id": "stories",
+            "name": "Nouvelles"
+          },
+          {
+            "id": "tales",
+            "name": "Contes"
+          }
+        ],
+        "search": true,
+        "filters": [
+          {
+            "id": "genre",
+            "name": "Genre",
+            "options": [
+              {
+                "id": "all",
+                "name": "Tous"
+              },
+              {
+                "id": "adventure",
+                "name": "Aventures"
+              },
+              {
+                "id": "historical",
+                "name": "Historiques"
+              },
+              {
+                "id": "detective",
+                "name": "Policiers"
+              },
+              {
+                "id": "science-fiction",
+                "name": "Science-fiction"
+              },
+              {
+                "id": "romance",
+                "name": "Amour"
+              },
+              {
+                "id": "fantastic",
+                "name": "Fantastiques"
+              }
+            ],
+            "lists": [
+              "novels"
+            ]
+          }
+        ],
+        "server": false,
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+      }
+    },
+    {
+      "file": "wikisource-it.js",
+      "size": 5432,
+      "sha256": "3aead11078a324b5ef131c2cc0ce3a38aa2c664c9b573a6ef92293c3c0e189d5",
+      "broken": "",
+      "manifest": {
+        "format": 1,
+        "id": "wikisource-it",
+        "name": "Wikisource",
+        "about": "Novels and stories in Italian from Wikisource, the free library.",
+        "version": 2,
+        "languages": [
+          "it"
+        ],
+        "site": "https://it.wikisource.org",
+        "hosts": [
+          "thumb.wikimedia.org",
+          "upload.wikimedia.org"
+        ],
+        "every": 1000,
+        "lists": [
+          {
+            "id": "novels",
+            "name": "Romanzi"
+          },
+          {
+            "id": "short-novels",
+            "name": "Novelle"
+          },
+          {
+            "id": "stories",
+            "name": "Racconti"
           }
         ],
         "search": true,
@@ -116,56 +530,116 @@
     },
     {
       "file": "wikisource-ja.js",
-      "size": 3320,
-      "sha256": "1ee74c95d8e00fc91f59ade965a798c1f85331f1c610f0231153af193e92ffdc",
+      "size": 5796,
+      "sha256": "9dc1106aedd3d03f5fc1795963305e462cc523a0ffb2685e4d3ae589f35b18b0",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-ja",
         "name": "ウィキソース",
         "about": "Classics in Japanese from Wikisource, the free library.",
-        "version": 1,
+        "version": 3,
         "languages": [
           "ja"
         ],
         "site": "https://ja.wikisource.org",
-        "hosts": [],
+        "hosts": [
+          "thumb.wikimedia.org",
+          "upload.wikimedia.org"
+        ],
         "every": 1000,
         "lists": [
           {
             "id": "classics",
             "name": "Classics"
+          },
+          {
+            "id": "novels",
+            "name": "日本の小説"
           }
         ],
         "search": true,
+        "filters": [
+          {
+            "id": "genre",
+            "name": "Genre",
+            "options": [
+              {
+                "id": "all",
+                "name": "日本の小説"
+              },
+              {
+                "id": "children",
+                "name": "児童文学"
+              }
+            ],
+            "lists": [
+              "novels"
+            ]
+          }
+        ],
         "server": false,
         "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
       }
     },
     {
       "file": "wikisource-zh.js",
-      "size": 3243,
-      "sha256": "01bdda011db7a25b3e4fbd0f2aadcca22527ef0b2f6a4bd7ba9600e6f0231f4c",
+      "size": 5960,
+      "sha256": "b274f9cb60d18bd12b01cbfa412973e988ed60355ac43eddfb72b70b0113f80f",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-zh",
         "name": "維基文庫",
         "about": "Classics in Chinese from Wikisource, the free library.",
-        "version": 1,
+        "version": 3,
         "languages": [
           "zh-Hant"
         ],
         "site": "https://zh.wikisource.org",
-        "hosts": [],
+        "hosts": [
+          "thumb.wikimedia.org",
+          "upload.wikimedia.org"
+        ],
         "every": 1000,
         "lists": [
           {
             "id": "classics",
             "name": "Classics"
+          },
+          {
+            "id": "novels",
+            "name": "小說"
           }
         ],
         "search": true,
+        "filters": [
+          {
+            "id": "genre",
+            "name": "Genre",
+            "options": [
+              {
+                "id": "chapters",
+                "name": "章回小說"
+              },
+              {
+                "id": "wuxia",
+                "name": "武俠小說"
+              },
+              {
+                "id": "cases",
+                "name": "公案小說"
+              },
+              {
+                "id": "notes",
+                "name": "筆記小說"
+              }
+            ],
+            "lists": [
+              "novels"
+            ]
+          }
+        ],
         "server": false,
         "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
       }

@@ -1,0 +1,20 @@
+{
+  "answers": {
+    "https://www.textos.info/populares.atom": "pages/list.xml",
+    "https://www.textos.info/populares.atom&page=2": "pages/last.xml",
+    "https://www.textos.info/novedades.atom": "pages/last.xml",
+    "https://www.textos.info/etiqueta.atom&tag=novela": "pages/last.xml",
+    "https://www.textos.info/busqueda.atom&query=relleno%20uno": "pages/last.xml",
+    "https://www.textos.info/ann/first": "pages/book.html",
+    "https://www.textos.info/ann/gone": 404
+  },
+  "calls": [
+    { "call": ["list", "popular"], "expect": { "at_least": 2, "first": "Relleno uno", "next": true, "cover": true } },
+    { "call": ["list", "popular", "https://www.textos.info/populares.atom&page=2"], "expect": { "at_least": 2, "next": false } },
+    { "call": ["list", "new"], "expect": { "at_least": 2 } },
+    { "call": ["list", "popular"], "want": { "genre": "novela" }, "expect": { "at_least": 2 } },
+    { "call": ["search", "relleno uno"], "expect": { "at_least": 2 } },
+    { "call": ["novel", "https://www.textos.info/ann/first"], "expect": { "title": "Relleno uno", "file": "https://www.textos.info/ann/first/epub", "genres": ["Novela corta"], "cover": true } },
+    { "call": ["novel", "https://www.textos.info/ann/gone"], "expect": { "error": "Gone" } }
+  ]
+}

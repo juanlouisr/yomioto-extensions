@@ -1,16 +1,57 @@
 {
-  "answers": {
-    "https://server.example.org/": "pages/root.xml",
-    "https://server.example.org/opds/titles": "pages/titles.xml",
-    "https://server.example.org/opds/titles/all": "pages/all.xml",
-    "https://server.example.org/opds/titles/all?offset=2": "pages/more.xml",
-    "https://server.example.org/opds/osd": "pages/osd.xml",
-    "https://server.example.org/opds/search?q=filler%20book&page=": "pages/all.xml"
+ "answers": {
+  "https://server.example.org/": "pages/root.xml",
+  "https://server.example.org/opds/titles": "pages/titles.xml",
+  "https://server.example.org/opds/titles/all": "pages/all.xml",
+  "https://server.example.org/opds/titles/all?offset=2": "pages/more.xml",
+  "https://server.example.org/opds/osd": "pages/osd.xml",
+  "https://server.example.org/opds/search?q=filler%20book&page=": "pages/all.xml"
+ },
+ "calls": [
+  {
+   "call": [
+    "list",
+    "books"
+   ],
+   "expect": {
+    "at_least": 2,
+    "first": "A Filler Book",
+    "last": "Another Filler Book",
+    "next": true
+   }
   },
-  "calls": [
-    { "call": ["list", "books"], "expect": { "at_least": 2, "first": "A Filler Book", "last": "Another Filler Book", "next": true } },
-    { "call": ["list", "books", "https://server.example.org/opds/titles/all?offset=2"], "expect": { "at_least": 1, "first": "The Last Filler Book", "next": false } },
-    { "call": ["search", "filler book"], "expect": { "at_least": 2, "first": "A Filler Book", "next": true } },
-    { "call": ["novel", "https://server.example.org/get/epub/1"], "expect": { "file": "https://server.example.org/get/epub/1" } }
-  ]
+  {
+   "call": [
+    "list",
+    "books",
+    "https://server.example.org/opds/titles/all?offset=2"
+   ],
+   "expect": {
+    "at_least": 1,
+    "first": "The Last Filler Book",
+    "next": false
+   }
+  },
+  {
+   "call": [
+    "search",
+    "filler book"
+   ],
+   "expect": {
+    "at_least": 2,
+    "first": "A Filler Book",
+    "next": true,
+    "cover": true
+   }
+  },
+  {
+   "call": [
+    "novel",
+    "https://server.example.org/get/epub/1"
+   ],
+   "expect": {
+    "file": "https://server.example.org/get/epub/1"
+   }
+  }
+ ]
 }

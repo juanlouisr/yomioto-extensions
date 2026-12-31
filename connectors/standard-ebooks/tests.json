@@ -1,10 +1,18 @@
 {
   "answers": {
-    "https://standardebooks.org/feeds/atom/new-releases": "pages/new-releases-55d0e033.xml"
+    "https://standardebooks.org/ebooks?sort=newest&per-page=24": "pages/list.html",
+    "https://standardebooks.org/ebooks?sort=popularity&per-page=24&tags%5B%5D=adventure&tags%5B%5D=fiction": "pages/last.html",
+    "https://standardebooks.org/ebooks?sort=length&per-page=24&page=2": "pages/last.html",
+    "https://standardebooks.org/ebooks?query=filler&per-page=24": "pages/list.html",
+    "https://standardebooks.org/ebooks/a/first": "pages/book.html",
+    "https://standardebooks.org/ebooks/a/gone": 404
   },
   "calls": [
-    {"call": ["list", "new"], "expect": {"at_least": 15, "first": "Eudemian Ethics", "last": "The Duke of York’s Steps", "next": false}},
-    {"call": ["novel", "https://standardebooks.org/ebooks/aristotle/eudemian-ethics/j-solomon"], "expect": {"title": "Eudemian Ethics", "file": "https://standardebooks.org/ebooks/aristotle/eudemian-ethics/j-solomon/downloads/aristotle_eudemian-ethics_j-solomon.epub?source=feed"}},
-    {"call": ["novel", "https://standardebooks.org/ebooks/aristotle/eudemian-ethics/j-solomon-gone"], "expect": {"error": "Gone"}}
+    { "call": ["list", "new"], "expect": { "at_least": 2, "first": "A Filler Book", "last": "Another Filler Book", "next": true, "cover": true } },
+    { "call": ["list", "popular"], "want": { "genre": ["adventure", "fiction"] }, "expect": { "at_least": 2, "next": false } },
+    { "call": ["list", "short", 2], "expect": { "at_least": 2, "next": false } },
+    { "call": ["search", "filler"], "expect": { "at_least": 2, "first": "A Filler Book", "next": true } },
+    { "call": ["novel", "https://standardebooks.org/ebooks/a/first"], "expect": { "title": "A Filler Book", "file": "https://standardebooks.org/ebooks/a/first/downloads/a_first.epub?source=download", "genres": ["Adventure", "Fiction"], "cover": true } },
+    { "call": ["novel", "https://standardebooks.org/ebooks/a/gone"], "expect": { "error": "Gone" } }
   ]
 }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title>Relleno uno</title><id>https://www.textos.info/ann/first</id><author><name>Ann Filler</name></author><category term="novela" label="Novela"/><link type="application/epub+zip" href="https://www.textos.info/ann/first/epub" rel="http://opds-spec.org/acquisition"/><link type="image/jpeg" href="https://www.textos.info/img/0/1.jpg" rel="http://opds-spec.org/image/thumbnail"/></entry>
+<entry><title>Relleno dos</title><id>https://www.textos.info/ann/second</id><author><name>Ann Filler</name></author><category term="novela" label="Novela"/><link type="application/epub+zip" href="https://www.textos.info/ann/second/epub" rel="http://opds-spec.org/acquisition"/><link type="image/jpeg" href="https://www.textos.info/img/0/1.jpg" rel="http://opds-spec.org/image/thumbnail"/></entry>
+</feed>

@@ -9,7 +9,7 @@
     <link rel="http://opds-spec.org/image" href="/cover/1" type="image/jpeg"/>
     <link rel="http://opds-spec.org/acquisition" href="/get/pdf/1" type="application/pdf"/>
     <link rel="http://opds-spec.org/acquisition" href="/get/epub/1" type="application/epub+zip"/>
-  </entry>
+  <category term="Filler"/><link rel="http://opds-spec.org/image/thumbnail" type="image/jpeg" href="/get/thumb/1"/></entry>
   <entry>
     <title>Only for sale</title>
     <link rel="http://opds-spec.org/acquisition/buy" href="/buy/2" type="application/epub+zip"/>

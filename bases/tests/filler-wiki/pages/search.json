@@ -1,1 +1,1 @@
-{"continue":{"sroffset":20},"query":{"search":[{"title":"A Long Work/Chapter 1"},{"title":"A Long Work/Chapter 2"},{"title":"A Short Work"}]}}
+{"continue": {"gsroffset": 20}, "query": {"pages": [{"title": "A Short Work", "index": 2}, {"title": "A Long Work/Chapter 1", "index": 1}]}}

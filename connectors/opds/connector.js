@@ -1,6 +1,6 @@
 /* yomioto connector
 {
-  "format": 1, "id": "opds", "name": "My library", "about": "The books on your own OPDS server, such as Calibre or Kavita.", "version": 1,
+  "format": 1, "id": "opds", "name": "My library", "about": "The books on your own OPDS server, such as Calibre or Kavita.", "version": 2,
   "languages": ["en"], "site": "",
   "lists": [{ "id": "books", "name": "Books" }], "search": true, "server": true,
   "rights": "Your own books, from your own server."
@@ -16,7 +16,14 @@ const epub = (entry) => entry.all("link[rel^='http://opds-spec.org/acquisition']
 function books(feed) {
   const novels = feed.all("entry").flatMap((entry) => {
     const link = epub(entry);
-    return link ? [{ key: link.link(), title: entry.one("title").text, author: entry.all("author > name").map((n) => n.text).join(", ") }] : [];
+    if (!link) return [];
+    // The small picture, or else the only one there is.
+    const picture = entry.one("link[rel$='/image/thumbnail']") ?? entry.one("link[rel$='/image']");
+    return [{
+      key: link.link(), title: entry.one("title").text, author: entry.all("author > name").map((n) => n.text).join(", "),
+      cover: picture && !picture.attr("href").startsWith("data:") ? picture.link() : undefined,
+      genres: entry.all("category").map((c) => c.attr("label") ?? c.attr("term")),
+    }];
   });
   return { novels, next: feed.one("feed > link[rel='next']")?.link() };
 }

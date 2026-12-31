@@ -1,1 +1,1 @@
-{"query":{"search":[{"title":"Another Work"}]}}
+{"query": {"pages": [{"title": "Another Work", "index": 1}]}}

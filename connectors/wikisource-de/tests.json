@@ -1,0 +1,108 @@
+{
+ "answers": {
+  "https://de.wikisource.org/w/rest.php/v1/page/Beate_und_Mareile/html": "pages/html-97b311ae.html",
+  "https://de.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Kategorie%3ARoman&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/list.json",
+  "https://de.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Kategorie%3ARoman&gcmnamespace=0&gcmlimit=50&gcmcontinue=page%7Cb&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
+  "https://de.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Kategorie%3ANovelle&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
+  "https://de.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Kategorie%3AErz%C3%A4hlung&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
+  "https://de.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Kategorie%3AM%C3%A4rchen&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
+  "https://de.wikisource.org/w/api.php?action=query&generator=search&gsrsearch=filler%20work&gsrnamespace=0&gsrlimit=20&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/search.json",
+  "https://de.wikisource.org/w/rest.php/v1/page/nothing/html": 404
+ },
+ "calls": [
+  {
+   "call": [
+    "list",
+    "novels"
+   ],
+   "expect": {
+    "at_least": 2,
+    "first": "Filler One",
+    "last": "Filler Two",
+    "next": true,
+    "cover": true
+   }
+  },
+  {
+   "call": [
+    "list",
+    "novels",
+    "page|b"
+   ],
+   "expect": {
+    "first": "Filler Last",
+    "next": false
+   }
+  },
+  {
+   "call": [
+    "list",
+    "novellas"
+   ],
+   "expect": {
+    "first": "Filler Last"
+   }
+  },
+  {
+   "call": [
+    "list",
+    "stories"
+   ],
+   "expect": {
+    "first": "Filler Last"
+   }
+  },
+  {
+   "call": [
+    "list",
+    "tales"
+   ],
+   "expect": {
+    "first": "Filler Last"
+   }
+  },
+  {
+   "call": [
+    "search",
+    "filler work"
+   ],
+   "expect": {
+    "at_least": 2,
+    "first": "Filler Work",
+    "last": "Filler Other",
+    "next": true,
+    "cover": true
+   }
+  },
+  {
+   "call": [
+    "novel",
+    "Beate und Mareile"
+   ],
+   "expect": {
+    "title": "Beate und Mareile",
+    "at_least": 1,
+    "first": "Beate und Mareile",
+    "next": false
+   }
+  },
+  {
+   "call": [
+    "chapter",
+    "Beate und Mareile"
+   ],
+   "expect": {
+    "at_least": 300
+   }
+  },
+  {
+   "call": [
+    "novel",
+    "nothing"
+   ],
+   "expect": {
+    "error": "Gone"
+   }
+  }
+ ]
+}

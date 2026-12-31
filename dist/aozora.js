@@ -4,7 +4,7 @@
   "id": "aozora",
   "name": "青空文庫",
   "about": "Japanese classics from Aozora Bunko, the free library.",
-  "version": 1,
+  "version": 2,
   "languages": [
     "ja"
   ],
@@ -15,14 +15,18 @@
     {
       "id": "classics",
       "name": "Classics"
+    },
+    {
+      "id": "popular",
+      "name": "Most read (2022)"
     }
   ],
-  "search": false,
+  "search": true,
   "server": false,
   "rights": "Works whose copyright has run out in Japan, from Aozora Bunko. Not every text is free in every country."
 }
 */
-// The site has no search: its catalogue is one large file. These works are in its catalogue as free of copyright.
+// These works are in the site's catalogue as free of copyright.
 const CLASSICS = [
   ["000148/card773", "こころ", "夏目漱石"],
   ["000148/card752", "坊っちゃん", "夏目漱石"],
@@ -43,8 +47,34 @@ const CLASSICS = [
   ["000058/card647", "野菊の墓", "伊藤左千夫"],
 ];
 
-function list() {
-  return { novels: CLASSICS.map(([card, title, author]) => ({ key: "/cards/" + card + ".html", title, author })) };
+// The site's own count of what was opened in 2022, the last year it published: 500 works, most read first.
+const RANKING = "/access_ranking/2022_xhtml.html";
+const PAGE = 50;
+
+const ranked = () => [...site.get(RANKING).matchAll(/href="https:\/\/www\.aozora\.gr\.jp(\/cards\/\d+\/card\d+\.html)"[^>]*>\s*([^<]*)<[\s\S]*?person\d+\.html">([^<]*)</g)]
+  .map(([, key, title, author]) => ({ key, title: unescape(title).trim(), author: author.trim(), language: "ja" }));
+
+function list(id, next) {
+  if (id === "classics") return { novels: CLASSICS.map(([card, title, author]) => ({ key: "/cards/" + card + ".html", title, author })) };
+  const all = ranked(), at = next ?? 0;
+  return { novels: all.slice(at, at + PAGE), next: at + PAGE < all.length ? at + PAGE : undefined };
+}
+
+// The site has no search. Ours looks at the titles of the works most read, and at the names of all authors: three requests
+// at most. Spaces are left out on both sides, as the site writes "夏目 漱石".
+const plain = (text) => text.replace(/\s+/g, "").toLowerCase();
+
+function search(words, next) {
+  const wanted = plain(words);
+  const titled = ranked().filter((work) => plain(work.title).includes(wanted));
+  const author = [...site.get("/index_pages/person_all.html").matchAll(/<a href="(person\d+\.html)#sakuhin_list_1">([^<]*)<\/a>/g)]
+    .find(([, , name]) => plain(name).includes(wanted));
+  const theirs = !author ? [] : [...site.get("/index_pages/" + author[1]).split('name="sakuhin_list_2"')[0]
+    .matchAll(/<a href="\.\.(\/cards\/\d+\/card\d+\.html)">([^<]*)<\/a>/g)]
+    .map(([, key, title]) => ({ key, title: unescape(title).trim(), author: author[2], language: "ja" }));
+  const seen = new Set(titled.map((work) => work.key));
+  const all = [...titled, ...theirs.filter((work) => !seen.has(work.key))], at = next ?? 0;
+  return { novels: all.slice(at, at + 100), next: at + 100 < all.length ? at + 100 : undefined };
 }
 
 // A character that Shift_JIS lacks is a picture named after its place in JIS X 0213, or "※" and a note with its number

@@ -1,0 +1,112 @@
+{
+ "answers": {
+  "https://fr.wikisource.org/w/rest.php/v1/page/Vingt_mille_lieues_sous_les_mers%2FPartie_1%2FChapitre_1/html": "pages/html-ba3c8e00.html",
+  "https://fr.wikisource.org/w/rest.php/v1/page/Vingt_mille_lieues_sous_les_mers/html": "pages/html-d48c5b27.html",
+  "https://fr.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Cat%C3%A9gorie%3ARomans&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/list.json",
+  "https://fr.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Cat%C3%A9gorie%3ARomans&gcmnamespace=0&gcmlimit=50&gcmcontinue=page%7Cb&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
+  "https://fr.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Cat%C3%A9gorie%3ANouvelles&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
+  "https://fr.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Cat%C3%A9gorie%3AContes&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
+  "https://fr.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Cat%C3%A9gorie%3ARomans%20d%E2%80%99aventures&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
+  "https://fr.wikisource.org/w/api.php?action=query&generator=search&gsrsearch=filler%20work&gsrnamespace=0&gsrlimit=20&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/search.json",
+  "https://fr.wikisource.org/w/rest.php/v1/page/nothing/html": 404
+ },
+ "calls": [
+  {
+   "call": [
+    "list",
+    "novels"
+   ],
+   "expect": {
+    "at_least": 2,
+    "first": "Filler One",
+    "last": "Filler Two",
+    "next": true,
+    "cover": true
+   }
+  },
+  {
+   "call": [
+    "list",
+    "novels",
+    "page|b"
+   ],
+   "expect": {
+    "first": "Filler Last",
+    "next": false
+   }
+  },
+  {
+   "call": [
+    "list",
+    "stories"
+   ],
+   "expect": {
+    "first": "Filler Last"
+   }
+  },
+  {
+   "call": [
+    "list",
+    "tales"
+   ],
+   "expect": {
+    "first": "Filler Last"
+   }
+  },
+  {
+   "call": [
+    "list",
+    "novels"
+   ],
+   "want": {
+    "genre": "adventure"
+   },
+   "expect": {
+    "first": "Filler Last"
+   }
+  },
+  {
+   "call": [
+    "search",
+    "filler work"
+   ],
+   "expect": {
+    "at_least": 2,
+    "first": "Filler Work",
+    "last": "Filler Other",
+    "next": true,
+    "cover": true
+   }
+  },
+  {
+   "call": [
+    "novel",
+    "Vingt mille lieues sous les mers"
+   ],
+   "expect": {
+    "title": "Vingt mille lieues sous les mers",
+    "at_least": 47,
+    "first": "Chapitre I.",
+    "next": false
+   }
+  },
+  {
+   "call": [
+    "chapter",
+    "Vingt mille lieues sous les mers/Partie 1/Chapitre 1"
+   ],
+   "expect": {
+    "at_least": 5
+   }
+  },
+  {
+   "call": [
+    "novel",
+    "nothing"
+   ],
+   "expect": {
+    "error": "Gone"
+   }
+  }
+ ]
+}
