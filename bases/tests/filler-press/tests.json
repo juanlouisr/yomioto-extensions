@@ -1,5 +1,10 @@
 {
   "answers": {
+    "https://press.example.org/category/filler/page/2/": "pages/opened-category.html",
+    "https://press.example.org/part-2/": "pages/opened-post.html",
+    "https://press.example.org/part-4/": "pages/opened-locked.html",
+    "https://press.example.org/about/": "pages/opened-page.html",
+    "https://press.example.org/news/": "pages/opened-news.html",
     "https://press.example.org/wp-json/wp/v2/posts?categories=7&orderby=date&order=asc&per_page=100&_fields=id%2Ctitle%2Ccontent.protected": "pages/posts-1.json",
     "https://press.example.org/wp-json/wp/v2/posts?categories=7&orderby=date&order=asc&per_page=100&offset=100&_fields=id%2Ctitle%2Ccontent.protected": "pages/posts-2.json",
     "https://press.example.org/wp-json/wp/v2/posts/1000?_fields=id,title,content": "pages/post.json",
@@ -11,6 +16,11 @@
     { "call": ["novel", "filler", 100], "expect": { "at_least": 2, "first": "Part 101", "last": "Part 102, for members", "next": false } },
     { "call": ["chapter", "1000"], "expect": { "at_least": 2, "first": "The first line", "last": "The second line" } },
     { "call": ["chapter", "2001"], "expect": { "error": "Locked" } },
-    { "call": ["novel", "unknown"], "expect": { "error": "Gone" } }
+    { "call": ["novel", "unknown"], "expect": { "error": "Gone" } },
+    { "call": ["opened", "https://press.example.org/category/filler/page/2/"], "expect": {"title": "The Filler", "at_least": 3, "first": "Part 1", "last": "Part 3"} },
+    { "call": ["opened", "https://press.example.org/part-2/"], "expect": {"title": "The Filler", "chapter": "Part 2", "at_least": 2, "first": "Filler, the first.", "last": "Filler, the last.", "before": "https://press.example.org/part-1/", "next": "https://press.example.org/part-3/"} },
+    { "call": ["opened", "https://press.example.org/part-4/"], "expect": {"error": "Locked"} },
+    { "call": ["opened", "https://press.example.org/about/"], "expect": null },
+    { "call": ["opened", "https://press.example.org/news/"], "expect": null }
   ]
 }

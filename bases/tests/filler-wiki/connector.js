@@ -4,7 +4,8 @@
   "languages": ["en"], "site": "https://wiki.example.org", "hosts": ["thumb.wikimedia.org"],
   "lists": [{ "id": "classics", "name": "Classics" }], "search": true,
   "rights": "Filler written for this test.",
+  "opened": true,
   "base": "mediawiki",
-  "options": { "language": "en", "classics": ["A Long Work", "A Short Work"], "drop": ".ws-header, .ws-noexport" }
+  "options": { "language": "en", "steps": { "header": ".head", "before": ".back a", "next": ".on a" }, "classics": ["A Long Work", "A Short Work"], "drop": ".ws-header, .ws-noexport" }
 }
 */

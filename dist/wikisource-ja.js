@@ -4,7 +4,7 @@
   "id": "wikisource-ja",
   "name": "ウィキソース",
   "about": "Classics in Japanese from Wikisource, the free library.",
-  "version": 3,
+  "version": 4,
   "languages": [
     "ja"
   ],
@@ -45,13 +45,15 @@
     }
   ],
   "server": false,
-  "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+  "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+  "opened": true
 }
 */
-const options = {"categories":{"children":"Category:児童文学","novels":"Category:日本の小説"},"classics":["半七捕物帳 第一巻","半七捕物帳 第二巻","半七捕物帳 第三巻","中国怪奇小説集"],"drop":"div[style*='#fafaff'], #navigationHeader, #plainSister, .navbox, .ws-header, .ws-footer, #headerContainer, #footerContainer, .ws-noexport, .ws-pagenum, .mw-editsection, .reference, .licenseContainer, .licensetpl","language":"ja"};
+const options = {"categories":{"children":"Category:児童文学","novels":"Category:日本の小説"},"classics":["半七捕物帳 第一巻","半七捕物帳 第二巻","半七捕物帳 第三巻","中国怪奇小説集"],"drop":"div[style*='#fafaff'], #navigationHeader, #plainSister, .navbox, .ws-header, .ws-footer, #headerContainer, #footerContainer, .ws-noexport, .ws-pagenum, .mw-editsection, .reference, .licenseContainer, .licensetpl","language":"ja","steps":{"before":"#navigationHeader p[style*='float:left'] a","header":"#navigationHeader","next":"#navigationHeader p[style*='float:right'] a"}};
 // Wikis that run MediaWiki, as the Wikisource libraries do. A work is a page, and its chapters are the pages under it,
 // in the order the work's own page links to them.
-// options: { language, classics: [titles], categories: { list or option id: "Category:…" }, drop: selector of what is not part of the text }
+// options: { language, classics: [titles], categories: { list or option id: "Category:…" }, drop: selector of what is not part of the text,
+//   steps: { header, before, next } } — selectors for opened: the header of a chapter's page, and its links to the chapters beside it
 
 const page = (title) => site.page("/w/rest.php/v1/page/" + encodeURIComponent(title.replaceAll(" ", "_")) + "/html");
 
@@ -89,36 +91,86 @@ function search(words, next) {
   return { novels: works(pages), next: got.continue?.gsroffset };
 }
 
-// No picture is asked for here: the one request would take the whole novel with it when it fails. The app keeps the one that
-// came with the list or the search.
-function novel(key) {
-  const start = "./" + key.replaceAll(" ", "_") + "/";
-  const links = page(key).all("a[href^='./']").flatMap((a) => {
-    // A "?" in the address as it stands leads to a page that nobody has written yet. One in a title is written %3F.
-    const [raw, anchor] = a.attr("href").split("#");
-    const href = decodeURIComponent(raw);
-    return href.startsWith(start) && !raw.includes("?") ? [{ key: href.slice(2).replaceAll("_", " "), title: a.text, anchor }] : [];
-  });
+// The chapters of the work or volume `key`: the pages under it, in the order a page links to them.
+// links: [{ title, anchor, text, address }], `title` the name of the page that the link leads to.
+function contents(key, links) {
+  const inside = links.filter((c) => c.title.startsWith(key + "/"));
   // A link to a place inside a page, as "see page 43", is not the contents, unless there are no others.
-  const whole = links.filter((c) => c.anchor === undefined);
+  const whole = inside.filter((c) => c.anchor === undefined);
   // An arrow such as ">>>" also leads to a chapter, so its name is the first link's that has a letter or a digit.
   const names = new Map();
-  for (const { key, title } of whole.length ? whole : links) {
-    if (!names.get(key)) names.set(key, /[\p{L}\p{N}]/u.test(title) ? title : "");
+  for (const { title, text, address } of whole.length ? whole : inside) {
+    if (!names.get(title)?.name) names.set(title, { name: /[\p{L}\p{N}]/u.test(text) ? text : "", address });
   }
-  const chapters = [...names].map(([key, title]) => ({ key, title: title || key.slice(start.length - 2).replaceAll("_", " ") }));
+  const chapters = [...names].map(([title, { name, address }]) => ({ key: title, title: name || title.slice(key.length + 1).replaceAll("_", " "), address }));
   // A page with chapters under it, as "Volume 1" over "Volume 1/Chapter 1", only lists them.
   const parts = new Set(chapters.flatMap((c) => c.key.split("/").slice(0, -1).map((_, i, all) => all.slice(0, i + 1).join("/"))));
   // Some wikis also link the whole work on one page, which would be every chapter once more.
-  const own = chapters.filter((c) => !parts.has(c.key) && c.key.slice(c.key.lastIndexOf("/") + 1) !== options.whole);
+  return chapters.filter((c) => !parts.has(c.key) && c.key.slice(c.key.lastIndexOf("/") + 1) !== options.whole);
+}
+
+// No picture is asked for here: the one request would take the whole novel with it when it fails. The app keeps the one that
+// came with the list or the search.
+function novel(key) {
+  const links = page(key).all("a[href^='./']").flatMap((a) => {
+    // A "?" in the address as it stands leads to a page that nobody has written yet. One in a title is written %3F.
+    const [raw, anchor] = a.attr("href").split("#");
+    return raw.includes("?") ? [] : [{ title: decodeURIComponent(raw).slice(2).replaceAll("_", " "), anchor, text: a.text }];
+  });
+  const own = contents(key.replaceAll("_", " "), links).map(({ key, title }) => ({ key, title }));
   return {
     title: key, language: options.language, link: "/wiki/" + encodeURIComponent(key.replaceAll(" ", "_")),
     chapters: own.length ? own : [{ key, title: key }],   // a short work is one page
   };
 }
 
-function chapter(key) {
-  // Pictures are left out, so what is written under them goes too.
-  const body = page(key).one("body").drop("figure");
+// Pictures are left out, so what is written under them goes too. "#toc" is the list of headings that some pages carry.
+function story(body) {
+  body.drop("figure, #toc");
   return options.drop ? body.drop(options.drop) : body;
+}
+
+function chapter(key) {
+  return story(page(key).one("body"));
+}
+
+// The name of the page at an address under /wiki/, such as "Work/Chapter 1". Nothing for any other, such as that of a page
+// nobody has written yet.
+function named(address) {
+  const path = /^https:\/\/[^/]+\/wiki\/([^?#]*)(#|$)/.exec(address ?? "")?.[1];
+  return path === undefined ? undefined : decodeURIComponent(path).replaceAll("_", " ");
+}
+
+// A page of the wiki as the reader opened it. A work's page, or a volume's, lists the pages under it. A page under a work is a
+// chapter, and is read only when the header that the options name is there to say what comes before and after it.
+function opened(address, page) {
+  const here = named(address);
+  const body = page.one("#mw-content-text .mw-parser-output");
+  // "ns-0" is the wiki's texts: not "Author:", "Category:" and the like.
+  if (!here || !body || !page.one("body.ns-0")) return null;
+  const work = here.split("/")[0];
+  const novel = { title: work, language: options.language, link: /^[^?#]*?\/wiki\/[^/?#]+/.exec(address)[0] };
+
+  const links = body.all("a[href]").flatMap((a) => {
+    // link() gives the address without its #part.
+    const address = a.link(), title = named(address);
+    return title ? [{ title, anchor: a.attr("href").split("#")[1], address, text: a.text }] : [];
+  });
+  const parts = contents(here, links);
+  if (parts.length) {
+    // The first picture that is more than an icon: on a work's page, its title page or a drawing from it.
+    const picture = body.all("img").find((img) => Number(img.attr("width")) >= 150);
+    return { novel: { ...novel, cover: picture?.link("src"), chapters: parts.map((c) => ({ key: c.address, title: c.title })) } };
+  }
+
+  const steps = options.steps;
+  if (here === work || !steps || !body.one(steps.header)) return null;
+  // Only a page of the same work: "back" from a first chapter often leads to the work's own page.
+  const step = (css) => {
+    const a = body.one(css);
+    return named(a?.link())?.startsWith(work + "/") ? a : null;
+  };
+  const before = step(steps.before), next = step(steps.next);
+  const title = here.slice(here.lastIndexOf("/") + 1);
+  return { novel, chapter: { title, before, next, text: story(body) } };
 }

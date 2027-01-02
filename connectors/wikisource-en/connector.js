@@ -4,7 +4,7 @@
   "id": "wikisource-en",
   "name": "Wikisource",
   "about": "Novels and classics in English from Wikisource, the free library.",
-  "version": 3,
+  "version": 4,
   "languages": [
     "en"
   ],
@@ -72,9 +72,11 @@
     }
   ],
   "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+  "opened": true,
   "base": "mediawiki",
   "options": {
     "language": "en",
+    "steps": { "header": ".wst-header-mainblock", "before": ".wst-header-back-link a", "next": ".wst-header-forward-link a" },
     "classics": [
       "Pride and Prejudice (1813)",
       "Frankenstein, or the Modern Prometheus (Revised Edition, 1831)",

@@ -22,11 +22,30 @@ interface Novel {
   file?: string;                      // or: address of an EPUB. Then `chapters` is ignored
 }
 
+// What `opened` reads on a page that the reader opened: one of the two parts or both. An address may be relative to the page's;
+// for `link`, `chapters`, `before` and `next` only https on the same site counts. See README.md.
+interface Opened {
+  // What the page says of the novel. On a chapter's page mostly `title` and `link`; on the novel's own page all of it.
+  novel?: {
+    title?: string; authors?: string[]; language?: string; about?: string; genres?: string[]; finished?: boolean;
+    cover?: string;                   // address of a picture that stands on this page
+    link?: string;                    // address of the novel's own page
+    chapters?: Chapter[];             // those on this page, in READING ORDER. `key`: the address of the chapter's page
+  };
+  // Only on a chapter's page.
+  chapter?: {
+    title: string; text: Node | string;
+    before?: Node | string | null; next?: Node | string | null;   // the link itself, or an address. Left out or null: there is none
+  };
+}
+
 // The functions of a connector: top-level `function` declarations, not async.
 //   list(id: string, next?: Next, want?: Want): Results       needed when `lists` is not empty
 //   search(words: string, next?: Next, want?: Want): Results  needed when `search` is true
-//   novel(key: string, next?: Next): Novel        always needed
-//   chapter(key: string): Node | string           needed unless every chapter has `text`, or the novel is a `file`
+//   novel(key: string, next?: Next): Novel        needed unless it has no `lists` and no `search`
+//   chapter(key: string): Node | string           the same, and not needed when every chapter has `text`, or the novel is a `file`
+//   opened(address: string, page: Node): Opened | null     needed when `opened` is true. null: it doesn't know the page.
+//                                                 `site.get`, `site.json` and `site.page` end the call there.
 
 interface More { headers?: { [name: string]: string }; form?: { [name: string]: string | number }; json?: unknown; charset?: string }
 
@@ -48,6 +67,7 @@ interface Node {
   readonly html: string;                        // with its own tag
   attr(name: string): string | null;
   link(name?: string): string | null;           // attribute (default "href") as a whole address
+                                                // in `opened`, "#/" and "#!" parts stay; "" and another "#part" are null
 }
 
 declare class Gone extends Error {}             // throw: the site no longer has it

@@ -4,7 +4,7 @@
   "id": "wikisource-de",
   "name": "Wikisource",
   "about": "Novels and stories in German from Wikisource, the free library.",
-  "version": 2,
+  "version": 3,
   "languages": [
     "de"
   ],
@@ -33,6 +33,7 @@
   ],
   "search": true,
   "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+  "opened": true,
   "base": "mediawiki",
   "options": {
     "language": "de",

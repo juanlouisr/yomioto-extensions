@@ -1,5 +1,10 @@
 {
  "answers": {
+  "https://wiki.example.org/wiki/A_Long_Work": "pages/opened-work.html",
+  "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_2": "pages/opened-chapter.html",
+  "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_1": "pages/opened-first.html",
+  "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_4": "pages/opened-bare.html",
+  "https://wiki.example.org/wiki/Author:Nobody": "pages/opened-author.html",
   "https://wiki.example.org/w/rest.php/v1/page/A_Long_Work/html": "pages/long.html",
   "https://wiki.example.org/w/rest.php/v1/page/A_Short_Work/html": "pages/short.html",
   "https://wiki.example.org/w/rest.php/v1/page/A_Long_Work%2FChapter_1/html": "pages/chapter.html",
@@ -86,6 +91,11 @@
    "expect": {
     "error": "Gone"
    }
-  }
+  },
+  {"call": ["opened", "https://wiki.example.org/wiki/A_Long_Work"], "expect": {"title": "A Long Work", "at_least": 2, "first": "Chapter 1", "last": "Chapter 2", "cover": true, "before": false, "next": false}},
+  {"call": ["opened", "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_2"], "expect": {"title": "A Long Work", "chapter": "Chapter 2", "at_least": 2, "first": "Filler, the first.", "last": "Filler, the last.", "before": "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_1", "next": "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_3"}},
+  {"call": ["opened", "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_1"], "expect": {"chapter": "Chapter 1", "before": false, "next": "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_2"}},
+  {"call": ["opened", "https://wiki.example.org/wiki/A_Long_Work/Volume_1/Chapter_4"], "expect": null},
+  {"call": ["opened", "https://wiki.example.org/wiki/Author:Nobody"], "expect": null}
  ]
 }

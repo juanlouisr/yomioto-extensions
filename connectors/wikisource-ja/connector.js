@@ -4,7 +4,7 @@
   "id": "wikisource-ja",
   "name": "ウィキソース",
   "about": "Classics in Japanese from Wikisource, the free library.",
-  "version": 3,
+  "version": 4,
   "languages": [
     "ja"
   ],
@@ -44,9 +44,11 @@
     }
   ],
   "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+  "opened": true,
   "base": "mediawiki",
   "options": {
     "language": "ja",
+    "steps": { "header": "#navigationHeader", "before": "#navigationHeader p[style*='float:left'] a", "next": "#navigationHeader p[style*='float:right'] a" },
     "classics": [
       "半七捕物帳 第一巻",
       "半七捕物帳 第二巻",

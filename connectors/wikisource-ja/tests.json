@@ -1,5 +1,6 @@
 {
  "answers": {
+  "https://ja.wikisource.org/wiki/Filler_Work/2": "pages/opened.html",
   "https://ja.wikisource.org/w/rest.php/v1/page/%E5%8D%8A%E4%B8%83%E6%8D%95%E7%89%A9%E5%B8%B3_%E7%AC%AC%E4%B8%80%E5%B7%BB%2F%E3%81%8A%E6%96%87%E3%81%AE%E9%AD%82/html": "pages/html-6873ad34.html",
   "https://ja.wikisource.org/w/rest.php/v1/page/%E5%8D%8A%E4%B8%83%E6%8D%95%E7%89%A9%E5%B8%B3_%E7%AC%AC%E4%B8%80%E5%B7%BB/html": "pages/html-7771759e.html",
   "https://ja.wikisource.org/w/rest.php/v1/page/nothing/html": 404,
@@ -102,6 +103,7 @@
     "next": true,
     "cover": true
    }
-  }
+  },
+  {"call": ["opened", "https://ja.wikisource.org/wiki/Filler_Work/2"], "expect": {"title": "Filler Work", "chapter": "2", "at_least": 2, "first": "Filler, the first.", "last": "Filler, the last.", "before": "https://ja.wikisource.org/wiki/Filler_Work/1", "next": "https://ja.wikisource.org/wiki/Filler_Work/3"}}
  ]
 }

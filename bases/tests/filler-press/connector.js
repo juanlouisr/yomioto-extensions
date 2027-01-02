@@ -4,7 +4,8 @@
   "languages": ["en"], "site": "https://press.example.org",
   "lists": [{ "id": "novels", "name": "Novels" }],
   "rights": "Filler written for this test.",
+  "opened": true,
   "base": "wordpress",
-  "options": { "language": "en", "novels": [{ "key": "filler", "title": "The Filler", "category": 7 }] }
+  "options": { "language": "en", "steps": { "header": ".post-navigation", "before": ".nav-previous a", "next": ".nav-next a" }, "novels": [{ "key": "filler", "title": "The Filler", "category": 7 }] }
 }
 */

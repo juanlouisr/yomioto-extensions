@@ -1,5 +1,6 @@
 {
  "answers": {
+  "https://en.wikisource.org/wiki/Filler_Work/2": "pages/opened.html",
   "https://en.wikisource.org/w/rest.php/v1/page/Frankenstein%2C_or_the_Modern_Prometheus_(Revised_Edition%2C_1831)%2FLetter_1/html": "pages/html-1c2debea.html",
   "https://en.wikisource.org/w/rest.php/v1/page/Frankenstein%2C_or_the_Modern_Prometheus_(Revised_Edition%2C_1831)/html": "pages/html-a147ede2.html",
   "https://en.wikisource.org/w/rest.php/v1/page/nothing/html": 404,
@@ -102,6 +103,7 @@
     "next": true,
     "cover": true
    }
-  }
+  },
+  {"call": ["opened", "https://en.wikisource.org/wiki/Filler_Work/2"], "expect": {"title": "Filler Work", "chapter": "2", "at_least": 2, "first": "Filler, the first.", "last": "Filler, the last.", "before": "https://en.wikisource.org/wiki/Filler_Work/1", "next": "https://en.wikisource.org/wiki/Filler_Work/3"}}
  ]
 }

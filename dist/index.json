@@ -253,15 +253,15 @@
     },
     {
       "file": "wikisource-de.js",
-      "size": 5515,
-      "sha256": "e5d3e411891e8900db919bd6b72d853b551d486af784d4224206b29e354900da",
+      "size": 8294,
+      "sha256": "f5f1add44cdcd3778af71614217e5bb2bf5a62c80ddbd4b7c3130700e2097560",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-de",
         "name": "Wikisource",
         "about": "Novels and stories in German from Wikisource, the free library.",
-        "version": 2,
+        "version": 3,
         "languages": [
           "de"
         ],
@@ -291,20 +291,21 @@
         ],
         "search": true,
         "server": false,
-        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+        "opened": true
       }
     },
     {
       "file": "wikisource-en.js",
-      "size": 6590,
-      "sha256": "fb4e4f3ea64c7b8a43f0220016c31ff516b73278755a4239a4213a9bf7e78aa8",
+      "size": 9483,
+      "sha256": "145ecd49bc13133c0a066518db1bbf3da72ccf41150a35482c7be90e5a50139e",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-en",
         "name": "Wikisource",
         "about": "Novels and classics in English from Wikisource, the free library.",
-        "version": 3,
+        "version": 4,
         "languages": [
           "en"
         ],
@@ -373,20 +374,21 @@
           }
         ],
         "server": false,
-        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+        "opened": true
       }
     },
     {
       "file": "wikisource-es.js",
-      "size": 5332,
-      "sha256": "36c913b5a93faecf519e6457365704e92f1b2fe7a7dcaec896a3f53b6c3f8220",
+      "size": 8200,
+      "sha256": "ca55bbb52162087eb11aee09bf99d168662a5c4a0f9b6dc1998f1a4786343d47",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-es",
         "name": "Wikisource",
         "about": "Novels and stories in Spanish from Wikisource, the free library.",
-        "version": 2,
+        "version": 3,
         "languages": [
           "es"
         ],
@@ -408,20 +410,21 @@
         ],
         "search": true,
         "server": false,
-        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+        "opened": true
       }
     },
     {
       "file": "wikisource-fr.js",
-      "size": 6422,
-      "sha256": "6d705c76c3c9ebd5b0cf6e67fc2c3cb85b6d68eb521a75cddeb76ff6e62ce33b",
+      "size": 9290,
+      "sha256": "1ddacf62fbe2ac5dcbd247821259284982a887cec5d58bf9878dc1f1f8765669",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-fr",
         "name": "Wikisource",
         "about": "Novels and stories in French from Wikisource, the free library.",
-        "version": 2,
+        "version": 3,
         "languages": [
           "fr"
         ],
@@ -486,20 +489,21 @@
           }
         ],
         "server": false,
-        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+        "opened": true
       }
     },
     {
       "file": "wikisource-it.js",
-      "size": 5432,
-      "sha256": "3aead11078a324b5ef131c2cc0ce3a38aa2c664c9b573a6ef92293c3c0e189d5",
+      "size": 8303,
+      "sha256": "20e4f52ae3a256e220f8670bdcaaeb9e190bb6f4ee14b96777c521648b790992",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-it",
         "name": "Wikisource",
         "about": "Novels and stories in Italian from Wikisource, the free library.",
-        "version": 2,
+        "version": 3,
         "languages": [
           "it"
         ],
@@ -525,20 +529,21 @@
         ],
         "search": true,
         "server": false,
-        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+        "opened": true
       }
     },
     {
       "file": "wikisource-ja.js",
-      "size": 5796,
-      "sha256": "9dc1106aedd3d03f5fc1795963305e462cc523a0ffb2685e4d3ae589f35b18b0",
+      "size": 8721,
+      "sha256": "9c2d556c74cdea825508bae489007b260f964c7958f7f8176859c1cc4fc2a1e2",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-ja",
         "name": "ウィキソース",
         "about": "Classics in Japanese from Wikisource, the free library.",
-        "version": 3,
+        "version": 4,
         "languages": [
           "ja"
         ],
@@ -579,20 +584,21 @@
           }
         ],
         "server": false,
-        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+        "opened": true
       }
     },
     {
       "file": "wikisource-zh.js",
-      "size": 5960,
-      "sha256": "b274f9cb60d18bd12b01cbfa412973e988ed60355ac43eddfb72b70b0113f80f",
+      "size": 8867,
+      "sha256": "0cd305aa8b5897fbd93277ea7072dcfbde5ac684c1218ee6989b78b321cbb7dc",
       "broken": "",
       "manifest": {
         "format": 1,
         "id": "wikisource-zh",
         "name": "維基文庫",
         "about": "Classics in Chinese from Wikisource, the free library.",
-        "version": 3,
+        "version": 4,
         "languages": [
           "zh-Hant"
         ],
@@ -641,7 +647,8 @@
           }
         ],
         "server": false,
-        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country."
+        "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+        "opened": true
       }
     }
   ]

@@ -4,7 +4,7 @@
   "id": "wikisource-zh",
   "name": "維基文庫",
   "about": "Classics in Chinese from Wikisource, the free library.",
-  "version": 3,
+  "version": 4,
   "languages": [
     "zh-Hant"
   ],
@@ -52,9 +52,11 @@
     }
   ],
   "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+  "opened": true,
   "base": "mediawiki",
   "options": {
     "language": "zh-Hant",
+    "steps": { "header": "#headerContainer", "before": "#headerContainer td:nth-child(2) a", "next": "#headerContainer td:nth-child(4) a" },
     "classics": [
       "西遊記",
       "紅樓夢",

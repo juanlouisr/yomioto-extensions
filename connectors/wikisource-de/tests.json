@@ -1,5 +1,7 @@
 {
  "answers": {
+  "https://de.wikisource.org/wiki/Filler_Work": "pages/opened.html",
+  "https://de.wikisource.org/wiki/Filler_Work/1": "pages/opened-chapter.html",
   "https://de.wikisource.org/w/rest.php/v1/page/Beate_und_Mareile/html": "pages/html-97b311ae.html",
   "https://de.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Kategorie%3ARoman&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/list.json",
   "https://de.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Kategorie%3ARoman&gcmnamespace=0&gcmlimit=50&gcmcontinue=page%7Cb&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/last.json",
@@ -103,6 +105,8 @@
    "expect": {
     "error": "Gone"
    }
-  }
+  },
+  {"call": ["opened", "https://de.wikisource.org/wiki/Filler_Work"], "expect": {"title": "Filler Work", "at_least": 2, "first": "Eins", "last": "Zwei"}},
+  {"call": ["opened", "https://de.wikisource.org/wiki/Filler_Work/1"], "expect": null}
  ]
 }

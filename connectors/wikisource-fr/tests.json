@@ -1,5 +1,6 @@
 {
  "answers": {
+  "https://fr.wikisource.org/wiki/Filler_Work/2": "pages/opened.html",
   "https://fr.wikisource.org/w/rest.php/v1/page/Vingt_mille_lieues_sous_les_mers%2FPartie_1%2FChapitre_1/html": "pages/html-ba3c8e00.html",
   "https://fr.wikisource.org/w/rest.php/v1/page/Vingt_mille_lieues_sous_les_mers/html": "pages/html-d48c5b27.html",
   "https://fr.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Cat%C3%A9gorie%3ARomans&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/list.json",
@@ -107,6 +108,7 @@
    "expect": {
     "error": "Gone"
    }
-  }
+  },
+  {"call": ["opened", "https://fr.wikisource.org/wiki/Filler_Work/2"], "expect": {"title": "Filler Work", "chapter": "2", "at_least": 2, "first": "Filler, the first.", "last": "Filler, the last.", "before": "https://fr.wikisource.org/wiki/Filler_Work/1", "next": "https://fr.wikisource.org/wiki/Filler_Work/3"}}
  ]
 }

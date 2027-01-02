@@ -4,7 +4,7 @@
   "id": "wikisource-fr",
   "name": "Wikisource",
   "about": "Novels and stories in French from Wikisource, the free library.",
-  "version": 2,
+  "version": 3,
   "languages": [
     "fr"
   ],
@@ -68,9 +68,11 @@
     }
   ],
   "rights": "In the public domain or under CC BY-SA 4.0, from Wikisource. Not every text is free in every country.",
+  "opened": true,
   "base": "mediawiki",
   "options": {
     "language": "fr",
+    "steps": { "header": "#headertemplate", "before": "#headerprevious a", "next": "#headernext a" },
     "whole": "Texte entier",
     "categories": {
       "novels": "Catégorie:Romans",

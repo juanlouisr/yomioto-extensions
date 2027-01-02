@@ -1,5 +1,6 @@
 {
  "answers": {
+  "https://it.wikisource.org/wiki/Filler_Work/2": "pages/opened.html",
   "https://it.wikisource.org/w/rest.php/v1/page/Le_avventure_di_Pinocchio%2FCapitolo_1/html": "pages/html-6fa33365.html",
   "https://it.wikisource.org/w/rest.php/v1/page/Le_avventure_di_Pinocchio/html": "pages/html-481e6308.html",
   "https://it.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Categoria%3ARomanzi&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/list.json",
@@ -94,6 +95,7 @@
    "expect": {
     "error": "Gone"
    }
-  }
+  },
+  {"call": ["opened", "https://it.wikisource.org/wiki/Filler_Work/2"], "expect": {"title": "Filler Work", "chapter": "2", "at_least": 2, "first": "Filler, the first.", "last": "Filler, the last.", "before": "https://it.wikisource.org/wiki/Filler_Work/1", "next": "https://it.wikisource.org/wiki/Filler_Work/3"}}
  ]
 }

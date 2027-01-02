@@ -1,5 +1,6 @@
 {
  "answers": {
+  "https://es.wikisource.org/wiki/Filler_Work/2": "pages/opened.html",
   "https://es.wikisource.org/w/rest.php/v1/page/A_fuego_lento%2F01/html": "pages/html-5ae1521e.html",
   "https://es.wikisource.org/w/rest.php/v1/page/A_fuego_lento/html": "pages/html-dcd113cc.html",
   "https://es.wikisource.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Categor%C3%ADa%3ANovelas&gcmnamespace=0&gcmlimit=50&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilimit=50&format=json&formatversion=2": "pages/list.json",
@@ -84,6 +85,7 @@
    "expect": {
     "error": "Gone"
    }
-  }
+  },
+  {"call": ["opened", "https://es.wikisource.org/wiki/Filler_Work/2"], "expect": {"title": "Filler Work", "chapter": "2", "at_least": 2, "first": "Filler, the first.", "last": "Filler, the last.", "before": "https://es.wikisource.org/wiki/Filler_Work/1", "next": "https://es.wikisource.org/wiki/Filler_Work/3"}}
  ]
 }
